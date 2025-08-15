@@ -1,93 +1,67 @@
-# programming_assignments
+# Programming Assignments: Introduction
+With these programming assignments, you will implement various features and functionalities in JavaScript and WebGL. We provide you with a small framework (see the cg-framework folder) that already implements a basic 3D renderer in WebGL, which you will extend over the course of the semester.
 
+The framework uses the following external libraries:
+ - **./js/twgl.js – TWGL: A Tiny WebGL helper library** ([https://twgljs.org/](https://twgljs.org/)): This library helps us to reduce the boilerplate code necessary to set up WebGL rendering in JavaScript and provides several other useful utilities, such as functions for vectors and matrices. Please refer to the documentation and examples for further details.
+ - **./js/gl-matrix.js – glMatrix** ([https://glmatrix.net/](https://glmatrix.net/)): This library provides all the essential matrix and vector operations you will typically need and is designed to interoperate well with WebGL applications.
+  - **./js/tweakpane-4.0.0.js – Tweakpane** ([https://cocopon.github.io/tweakpane/](https://cocopon.github.io/tweakpane/)): This library provides us with simple GUI elements for modifying parameters and other settings. The framework already provides a few GUI elements for manipulating the existing settings, but you should expose any additional parameters that you introduce.
 
+In addition, we already provide you with a few useful pieces of code that will help you get started quickly. You normally should not need to make changes to any of these files. **If you do make changes, then make sure that you also submit them with your solution!**
 
-## Getting started
+ - **./js/arcball.js**: Implements a so-called arcball controller for camera manipulation.
+ - **./js/parseobj.js**: Implements a loader for the Wavefront OBJ model file format.
+ - **./js/storage.js**: Implements a persistent object store that allows persistence of settings (including loaded models) between sessions. This allows you to reload the page when you make a change and immediately observe the results
+ - **./js/util.js**: Basic setup code (e.g. GUI), so your HTML is less cluttered.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+ The main entry points into the frameworks are the following files:
+ - **./helloworld.html**: a simple WebGL test setup. We went through how this is built up in the second coding lab session. 
+ - **./meshrenderer.html**: starting point for assignment 1.
+ - **./raytracer.html**: starting point for assignment 2.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Prerequisites
+You will need a GPU and browser with WebGL 2 support. All up-to-date modern browsers should be fine (Chrome, Firefox, Edge, Safari) and with respect to GPUs, most modern laptops with integrated graphics should be fine, but you might need to update your graphics drivers. 
 
-## Add your files
+WebGL 2 support can be verified here: [https://get.webgl.org/webgl2/](https://get.webgl.org/webgl2/). In case something does not work, this will also refer you to the support page for your browser.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Development Setup
+The HTML file can be run locally and does not require a web server, so in principle you can edit it with any text editor. However, we recommend using Visual Studio Code ([https://code.visualstudio.com/](https://code.visualstudio.com/)), which is available on all major platforms. This is also the environment that will be used in the group sessions. You are of course free to use a custom setup, but this will make it more difficult for us to help you with troubleshooting.
 
-```
-cd existing_repo
-git remote add origin https://git.app.uib.no/ii/inf251/25h/programming_assignments.git
-git branch -M main
-git push -uf origin main
-```
+The following extensions for VSCode are also helpful and therefore recommended:
+ - **Live Preview**: This will give you a live preview window that will automatically reload when you edit the code, providing you with instant feedback (several other extensions also do similar things, but this one will open the preview window as a VSCode tab).
+ - **WebGL GLSL Editor**: This provides you with syntax highlighting for GLSL shader files (while there are many other extensions with similar functionality, this one works best for our setup with inline shaders in the HTML file).
 
-## Integrate with your tools
+You can install them by opening the extensions tab in the activity bar and searching for the extension name exactly as given above.
 
-- [ ] [Set up project integrations](https://git.app.uib.no/ii/inf251/25h/programming_assignments/-/settings/integrations)
+## Basic Functionality
+Out of the box, our framework (in meshrenderer.html) already provides us with everything needed to render (although quite primitively) common models in the Wavefront OBJ file format [https://en.wikipedia.org/wiki/Wavefront_.obj_file](https://en.wikipedia.org/wiki/Wavefront_.obj_file). We also provide you with a set of test models (cg-models directory) that you can use during your exercises, but many (although certainly not all) files that you can find on the web should work in principle.
 
-## Collaborate with your team
+The load button in the “General” tab of the “Parameters” panel will allow you to load geometry (OBJ files) as well as their associated materials (MTL files) and textures (images files, typically JPG or PNG). After loading, the renderer will then display the unshaded model.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+You can control the camera with mouse, touch, and keyboard controls. It can be reset to its default settings using the “Reset View” button in the “General” tab.
 
-## Test and Deploy
+Mouse Controls:
+ - **Rotate**: hold left button
+ - **Zoom**: scroll wheel or hold right button (move up = zoom in, move down = zoom out)
+ - **Pan**: hold middle button
 
-Use the built-in continuous integration in GitLab.
+Touch Controls:
+ - **Rotate**: one-finger touch & drag
+ - **Zoom**: two-finger pinch
+ - **Pan**: two-finger touch & drag
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Keyboard Controls:
+ - **Cursor keys**: rotate in 30 degree steps
+ - **Page Up/Page Down**: zoom in/out by 20%
 
-***
+ ## Guidelines
+ -  Document all the tasks that you solved using the supplied README.md file (documentation may be in English or Norwegian). Focus on which assignments you solved and give usage instructions (e.g., how your GUI elements operate).
+ - Make sure you document any extra features that were not required. Even if they are not listed in the assignments, you may get extra points for them that can compensate for points you missed out on. *Note: the total number of points cannot exceed the points available for this assignment*. 
+ - Especially if this is your first time doing any graphics programming, things might be a bit overwhelming at first. In the tasks (and of course the lecture), you will receive a detailed explanation of how things work and how you can approach the tasks. However, don’t be afraid to experiment – you can always revert to the default code.
+ - WebGL 2 Fundamentals (https://webgl2fundamentals.org/) is a great introduction to WebGL programming. In fact, the author is also the author of TWGL, the helper library we use in our project, and our OBJ model loader is just a small extension of theirs, so the articles there will probably answer many of your questions.
+ - **Under normal circumstances, you should never need to modify any of the files in the ./js/ folder**. All required functionality can be implemented in the HTML file. For instance, the source code already contains an example of how to add custom user interface components and input bindings.
+ - Despite this, we strongly encourage you to read all the code that we supply (except for the 3rd party libraries TWGL and Tweakpane), as it will help you to understand how everything works. If something is unclear, just ask us.
+ - If you think that it is not possible to implement the envisioned functionality in the HTML file, it is allowed to modify the existing files, although major changes are discouraged. It’s still a good idea to ask us for feedback. In any case, please make sure to include all modified files in the final submission.
+ - This goes without saying, but: **DO NOT PLAGIARIZE CODE!** We know all the sources (in fact, we point you to many of them), so copy/paste will be detected. This does not mean that you cannot learn from tutorials and examples, but any submitted code should be yours.
 
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Acknowledgments
+These programming assignments are based on material by Stefan Bruckner
