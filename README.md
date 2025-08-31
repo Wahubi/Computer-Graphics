@@ -61,7 +61,7 @@ Keyboard Controls:
  - **Under normal circumstances, you should never need to modify any of the files in the ./js/ folder**. All required functionality can be implemented in the HTML file. For instance, the source code already contains an example of how to add custom user interface components and input bindings.
  - Despite this, we strongly encourage you to read all the code that we supply (except for the 3rd party libraries TWGL and Tweakpane), as it will help you to understand how everything works. If something is unclear, just ask us.
  - If you think that it is not possible to implement the envisioned functionality in the HTML file, it is allowed to modify the existing files, although major changes are discouraged. It’s still a good idea to ask us for feedback. In any case, please make sure to include all modified files in the final submission.
- - This goes without saying, but: **DO NOT PLAGIARIZE CODE!** We know all the sources (in fact, we point you to many of them), so copy/paste will be detected. This does not mean that you cannot learn from tutorials and examples, but any submitted code should be yours.
+ - This goes without saying, but: **DO NOT PLAGIARIZE CODE!** We know most of the sources (in fact, we point you to many of them), so copy/paste will be detected. This does not mean that you cannot learn from tutorials and examples, but any submitted code should be yours.
 
 ## Acknowledgments
-These programming assignments are based on material by Stefan Bruckner
+These programming assignments are based on material by Stefan Bruckner.

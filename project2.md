@@ -13,10 +13,9 @@ Using raytracer.html as a starting point, perform the following tasks and docume
 Bonus points will be awarded for documented additional features,e.g., additional object types (box, cone, torus, …), soft shadows, blurry reflections, etc.
 
 **Hints**:
-- The entire raytracing algorithm can be implemented in the fragment shader. The `raytracer.html` file already contains code for setting up the rays as well as a function for performing the ray-sphere intersection.
+- The entire raytracing algorithm can be implemented in the fragment shader (we prefer that for this class, you implement it here). The `raytracer.html` file already contains code for setting up the rays as well as a function for performing the ray-sphere intersection.
 - GLSL shaders do not allow recursion, but this is also not needed to perform ray tracing. Simply use a loop with a maximum number of bounces (i.e., ray-object interactions).
-- You can implement the renderer either as a classical raytracer as discussed, but it is also equally possible to implement it using ray marching of distance functions. Make sure to
-document what you have implemented.
+- You can implement the renderer either as a classical raytracer as discussed, but it is also equally possible to implement it using ray marching of distance functions. Make sure to document what you have implemented.
 
 ## Animation (10 points)
 
@@ -26,7 +25,7 @@ Building on your fabulous new raytracer that you have developed, perform the fol
 
 **2d**: Animate other meaningful parameters, e.g., colors or light sources, using the same mechanism. (4 points)
 
-Bonus points will be awarded for documented additional features, e.g., animation of individual objects in the mesh, interactive picking and movements of objects, etc.
+Bonus points will be awarded for documented additional features, e.g., animation of individual objects, object deformation, interactive picking and movements of objects, etc.
 
 **Hints**:
 
